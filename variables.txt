@@ -1,0 +1,140 @@
+===============================================
+ LISTE DES VARIABLES POUR LE MODÈLE CHURN
+===============================================
+
+ VARIABLES REQUISES (19 variables) :
+--------------------------------------
+
+1. gender
+   - Type: Catégorique
+   - Valeurs: 'Male', 'Female'
+
+2. SeniorCitizen
+   - Type: Numérique
+   - Valeurs: 0 (Non), 1 (Oui)
+
+3. Partner
+   - Type: Catégorique
+   - Valeurs: 'Yes', 'No'
+
+4. Dependents
+   - Type: Catégorique
+   - Valeurs: 'Yes', 'No'
+
+5. tenure
+   - Type: Numérique
+   - Valeurs: Nombre de mois (0-72)
+
+6. PhoneService
+   - Type: Catégorique
+   - Valeurs: 'Yes', 'No'
+
+7. MultipleLines
+   - Type: Catégorique
+   - Valeurs: 'Yes', 'No', 'No phone service'
+
+8. InternetService
+   - Type: Catégorique
+   - Valeurs: 'DSL', 'Fiber optic', 'No'
+
+9. OnlineSecurity
+   - Type: Catégorique
+   - Valeurs: 'Yes', 'No', 'No internet service'
+
+10. OnlineBackup
+    - Type: Catégorique
+    - Valeurs: 'Yes', 'No', 'No internet service'
+
+11. DeviceProtection
+    - Type: Catégorique
+    - Valeurs: 'Yes', 'No', 'No internet service'
+
+12. TechSupport
+    - Type: Catégorique
+    - Valeurs: 'Yes', 'No', 'No internet service'
+
+13. StreamingTV
+    - Type: Catégorique
+    - Valeurs: 'Yes', 'No', 'No internet service'
+
+14. StreamingMovies
+    - Type: Catégorique
+    - Valeurs: 'Yes', 'No', 'No internet service'
+
+15. Contract
+    - Type: Catégorique
+    - Valeurs: 'Month-to-month', 'One year', 'Two year'
+
+16. PaperlessBilling
+    - Type: Catégorique
+    - Valeurs: 'Yes', 'No'
+
+17. PaymentMethod
+    - Type: Catégorique
+    - Valeurs: 'Electronic check', 'Mailed check', 
+               'Bank transfer (automatic)', 'Credit card (automatic)'
+
+18. MonthlyCharges
+    - Type: Numérique
+    - Valeurs: Montant mensuel (18.25 - 118.75)
+
+19. TotalCharges
+    - Type: Numérique
+    - Valeurs: Montant total (18.8 - 8684.8)
+    - Note: Peut être vide (converti automatiquement)
+
+===============================================
+ VARIABLES EXCLUES :
+--------------------------------------
+- customerID : Supprimée lors du préprocessing
+- Churn : Variable cible (à prédire)
+
+===============================================
+ EXEMPLE DE DONNÉES CLIENT :
+--------------------------------------
+{
+    'gender': 'Female',
+    'SeniorCitizen': 0,
+    'Partner': 'Yes',
+    'Dependents': 'No',
+    'tenure': 12,
+    'PhoneService': 'Yes',
+    'MultipleLines': 'No',
+    'InternetService': 'DSL',
+    'OnlineSecurity': 'No',
+    'OnlineBackup': 'Yes',
+    'DeviceProtection': 'No',
+    'TechSupport': 'No',
+    'StreamingTV': 'No',
+    'StreamingMovies': 'No',
+    'Contract': 'Month-to-month',
+    'PaperlessBilling': 'Yes',
+    'PaymentMethod': 'Electronic check',
+    'MonthlyCharges': 45.50,
+    'TotalCharges': 546.00
+}
+
+===============================================
+ CONSEILS POUR LES TESTS :
+--------------------------------------
+1. Respectez exactement la casse des valeurs
+2. Utilisez des guillemets pour les valeurs texte
+3. Les valeurs numériques peuvent être int ou float
+4. TotalCharges peut être une chaîne ou un nombre
+5. Toutes les 19 variables sont obligatoires
+
+===============================================
+  VALEURS À RISQUE ÉLEVÉ DE CHURN :
+--------------------------------------
+- Contract: 'Month-to-month'
+- PaymentMethod: 'Electronic check'
+- InternetService: 'Fiber optic'
+- tenure: Valeurs faibles (< 12 mois)
+- OnlineSecurity: 'No'
+- TechSupport: 'No'
+- PaperlessBilling: 'Yes'
+- SeniorCitizen: 1
+- Partner: 'No'
+- Dependents: 'No'
+
+===============================================
